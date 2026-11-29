@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plantilla Movies</title>
+<title>Rakuen Hentai</title>
 
 <style>
 :root{
-  --bg:#000;
+  --bg:#080808;
+  --surface:#151515;
+  --card:#1c1c1c;
   --accent:#ff3c78;
-  --card:#1a1a1a;
   --text:#fff;
+  --muted:#999;
 }
 
 *{
@@ -19,17 +21,17 @@
   -webkit-touch-callout:none;
 }
 
+html{
+  scroll-behavior:smooth;
+}
+
 body{
   margin:0;
-  font-family:'Segoe UI',sans-serif;
   background:var(--bg);
   color:var(--text);
-  padding:5px;
-  min-height:100vh;
+  font-family:'Segoe UI',Arial,sans-serif;
   overflow-x:hidden;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+  min-height:100vh;
   user-select:none;
 }
 
@@ -38,237 +40,415 @@ img{
   user-drag:none;
 }
 
-.header-fixed{
+/* ================= CONTENEDOR ================= */
+
+.container{
   width:100%;
-  max-width:1000px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
+  max-width:1050px;
+  margin:auto;
+  padding-bottom:35px;
+}
+
+/* ================= BANNER ================= */
+
+.hero{
+  height:390px;
+  width:100%;
+  position:relative;
+  background:#151515;
+  overflow:hidden;
 }
 
 .banner-top{
   width:100%;
-  height:205px;
+  height:100%;
   object-fit:cover;
-  border-radius:8px 8px 8px 8px;
+  object-position:center;
+  opacity:.8;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(to bottom,
+      rgba(0,0,0,.12) 0%,
+      rgba(0,0,0,.1) 35%,
+      rgba(8,8,8,.75) 75%,
+      var(--bg) 100%);
+}
+
+/* ================= INFORMACIÓN ================= */
+
+.info-wrapper{
+  position:relative;
+  z-index:3;
+  margin-top:-135px;
+  padding:0 18px;
+}
+
+.info-card{
+  display:flex;
+  align-items:flex-end;
+  gap:17px;
+  padding:16px;
+  background:linear-gradient(
+    145deg,
+    rgba(27,27,27,.96),
+    rgba(15,15,15,.97)
+  );
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:19px;
+  box-shadow:0 12px 35px rgba(0,0,0,.4);
+  backdrop-filter:blur(12px);
 }
 
 .poster{
-  width:150px;
-  border-radius:16px;
-  margin-top:-70px;
-  z-index:5;
-  position:relative;
-  box-shadow:0 4px 20px rgba(0,0,0,.5);
+  width:112px;
+  height:158px;
+  flex-shrink:0;
+  object-fit:cover;
+  border-radius:12px;
+  background:#222;
+  box-shadow:0 6px 20px rgba(0,0,0,.6);
 }
 
-.anime-info{
-  width:95%;
-  max-width:1000px;
-  text-align:center;
-  margin-top:10px;
+.info-content{
+  min-width:0;
+  flex:1;
+  padding-bottom:3px;
 }
 
 #animeTitle{
-  font-size:1.6rem;
-  margin:8px 0;
+  font-size:1.3rem;
+  font-weight:800;
+  line-height:1.25;
+  margin:0 0 11px;
+  overflow-wrap:anywhere;
 }
 
 .meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
   color:#bbb;
-  font-size:.9rem;
-  margin-bottom:12px;
+  font-size:.77rem;
+  line-height:1.5;
+}
+
+.rating{
+  color:#ffc857;
+  font-weight:800;
+}
+
+.meta-dot{
+  color:#555;
+}
+
+/* ================= ACCIONES ================= */
+
+.series-actions{
+  display:flex;
+  gap:10px;
+  margin:17px 0;
+}
+
+.action-btn{
+  flex:1;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:#181818;
+  border:1px solid #303030;
+  border-radius:12px;
+  color:#ccc;
+  font-size:.83rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.action-btn .action-icon{
+  font-size:1.05rem;
+}
+
+.action-btn.active{
+  color:#fff;
+  background:rgba(255,60,120,.15);
+  border-color:var(--accent);
+}
+
+.action-btn:active{
+  transform:scale(.97);
+}
+
+/* ================= SINOPSIS ================= */
+
+.synopsis-card{
+  margin-top:17px;
+  padding:17px;
+  background:var(--surface);
+  border:1px solid #242424;
+  border-radius:15px;
+}
+
+.synopsis-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:11px;
+}
+
+.synopsis-top h3{
+  margin:0;
+  font-size:.95rem;
+  font-weight:800;
+}
+
+.synopsis-top h3 span{
+  color:var(--accent);
+  margin-right:7px;
 }
 
 .synopsis{
-  color:#ddd;
-  font-size:.95rem;
+  color:#aaa;
+  font-size:.86rem;
   line-height:1.7;
-  margin:15px auto 5px;
-  max-width:900px;
-  text-align:center;
+  margin:0;
   white-space:pre-wrap;
 }
 
 #toggleSynopsis{
   display:none;
-  margin:8px auto 15px;
+  margin-top:10px;
   color:var(--accent);
-  font-weight:bold;
+  font-size:.83rem;
+  font-weight:700;
   cursor:pointer;
-  text-align:center;
-  user-select:none;
-  font-size:.9rem;
 }
 
-#toggleSynopsis:hover{
-  opacity:.8;
+/* ================= EPISODIOS ================= */
+
+.episodes-section{
+  padding:0 18px;
+  margin-top:28px;
 }
 
-.series-actions{
+.episodes-top{
   display:flex;
-  gap:24px;
-  margin:16px 0;
-}
-
-.action-btn{
-  display:flex;
-  flex-direction:column;
+  justify-content:space-between;
   align-items:center;
-  justify-content:center;
-  width:95px;
-  padding:10px;
-  border-radius:14px;
-  background:#111;
-  cursor:pointer;
-  font-size:.8rem;
-  color:#bbb;
-  transition:.2s;
+  gap:10px;
+  margin-bottom:16px;
 }
 
-.action-btn.active{
-  background:var(--accent);
-  color:#fff;
+.episodes-top h2{
+  margin:0;
+  font-size:1.15rem;
+  font-weight:800;
+}
+
+.episodes-top h2 span{
+  color:var(--accent);
+  margin-right:7px;
 }
 
 #episodeTitle{
-  font-size:1rem;
-  margin-bottom:10px;
+  color:var(--muted);
+  font-size:.76rem;
+  text-align:right;
 }
 
-.scroll-episodes{
-  width:100%;
-  max-width:1000px;
-  flex-grow:1;
-  overflow-y:auto;
-  padding:8px;
-  padding-bottom:20px;
-}
+/* ================= LISTA DE EPISODIOS ================= */
 
 .episode-list{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
 
 .episode{
-  background:var(--card);
-  border-radius:14px;
-  min-height:50px;
+  position:relative;
+  height:125px;
+  overflow:hidden;
+  border-radius:13px;
+  background:#202020;
   background-size:cover;
   background-position:center;
+  border:1px solid #292929;
   cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:bold;
-  position:relative;
-  overflow:hidden;
+  transition:.2s;
 }
 
 .episode::before{
-  content:'';
+  content:"";
   position:absolute;
   inset:0;
-  background:rgba(0,0,0,.55);
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.95),
+    rgba(0,0,0,.05) 85%
+  );
 }
 
 .episode span{
-  position:relative;
+  position:absolute;
   z-index:2;
-  padding:10px;
-  text-align:center;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  font-size:.85rem;
+  font-weight:800;
+  color:white;
+  text-shadow:0 2px 5px #000;
+}
+
+.episode::after{
+  content:"▶";
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:30px;
+  height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:rgba(0,0,0,.65);
+  color:#fff;
+  font-size:.7rem;
+  border:1px solid rgba(255,255,255,.2);
 }
 
 .episode.active,
 .episode.last-watched{
-  outline:2px solid var(--accent);
+  border:2px solid var(--accent);
+  box-shadow:0 0 12px rgba(255,60,120,.18);
 }
 
-/* Modal */
+.episode.active::after,
+.episode.last-watched::after{
+  content:"✓";
+  background:var(--accent);
+  border-color:var(--accent);
+  font-size:.9rem;
+}
+
+.episode:active{
+  transform:scale(.97);
+}
+
+/* ================= MODAL ================= */
+
 .modal-overlay{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.85);
-  display:flex;
-  justify-content:center;
-  align-items:center;
   z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(0,0,0,.88);
   opacity:0;
+  visibility:hidden;
   pointer-events:none;
-  transition:.4s;
+  transition:.3s;
 }
 
 .modal-overlay.active{
   opacity:1;
-  pointer-events:all;
+  visibility:visible;
+  pointer-events:auto;
 }
 
 .modal{
-  background:#1f1f1f;
-  border-radius:16px;
-  padding:35px 30px;
-  max-width:400px;
-  width:90%;
+  width:100%;
+  max-width:350px;
+  padding:28px;
+  background:#191919;
+  border:1px solid #333;
+  border-radius:18px;
   text-align:center;
 }
 
+.modal-icon{
+  font-size:2rem;
+  margin-bottom:12px;
+}
+
 .modal h2{
-  margin:0;
-  color:#ff4d4d;
+  color:var(--accent);
+  margin:0 0 10px;
 }
 
 .modal p{
-  color:#ccc;
+  color:#bbb;
+  font-size:.9rem;
 }
 
 .modal ul{
   text-align:left;
   color:#999;
+  padding-left:20px;
+  font-size:.85rem;
+  line-height:1.8;
 }
 
 .modal button{
-  margin-top:20px;
-  padding:12px 24px;
-  background:#ff4d4d;
-  border:none;
-  border-radius:8px;
-  color:#fff;
-  opacity:.7;
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border:0;
+  border-radius:10px;
+  background:var(--accent);
+  color:white;
+  font-weight:700;
+  opacity:.8;
 }
 
-/* Toast */
+/* ================= TOAST ================= */
+
 .toast{
   position:fixed;
-  bottom:20px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#28a745;
-  color:#fff;
-  padding:12px 20px;
-  border-radius:8px;
-  font-size:16px;
-  opacity:0;
-  transition:.4s;
   z-index:10000;
+  bottom:22px;
+  left:50%;
+  transform:translate(-50%,15px);
+  width:max-content;
+  max-width:90%;
+  padding:12px 20px;
+  border-radius:12px;
+  color:white;
+  font-size:.85rem;
+  font-weight:600;
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
 }
 
 .toast.show{
   opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
 }
 
-/* Loading Screen */
+/* ================= LOADING ================= */
 
 #loadingScreen{
   position:fixed;
   inset:0;
-  background:#000;
+  z-index:999999;
   display:flex;
   flex-direction:column;
-  justify-content:center;
   align-items:center;
-  z-index:999999;
-  transition:opacity .4s ease;
+  justify-content:center;
+  background:#080808;
+  transition:opacity .4s;
 }
 
 #loadingScreen.hide{
@@ -277,77 +457,210 @@ img{
 }
 
 .spinner{
-  width:70px;
-  height:70px;
-  border:4px solid rgba(255,255,255,.15);
+  width:65px;
+  height:65px;
+  border:4px solid rgba(255,255,255,.12);
   border-top:4px solid var(--accent);
   border-radius:50%;
-  animation:spin 1s linear infinite;
+  animation:spin .9s linear infinite;
 }
 
 .loading-text{
-  margin-top:15px;
-  color:#fff;
-  font-size:1.5rem;
+  margin-top:17px;
+  font-size:1rem;
+  font-weight:600;
 }
 
 @keyframes spin{
-  from{
-    transform:rotate(0deg);
-  }
-  to{
-    transform:rotate(360deg);
-  }
+  to{transform:rotate(360deg);}
 }
+
+/* ================= TABLET / PC ================= */
+
+@media(min-width:650px){
+
+  .hero{
+    height:450px;
+  }
+
+  .info-wrapper{
+    padding:0 30px;
+    margin-top:-155px;
+  }
+
+  .info-card{
+    padding:22px;
+    gap:24px;
+  }
+
+  .poster{
+    width:150px;
+    height:210px;
+  }
+
+  #animeTitle{
+    font-size:1.8rem;
+  }
+
+  .meta{
+    font-size:.85rem;
+  }
+
+  .episode-list{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .episodes-section{
+    padding:0 30px;
+  }
+
+}
+
+@media(min-width:900px){
+
+  .episode-list{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+
+}
+
+/* ================= MOVILES PEQUEÑOS ================= */
+
+@media(max-width:370px){
+
+  .info-wrapper{
+    padding:0 10px;
+  }
+
+  .info-card{
+    gap:12px;
+    padding:12px;
+  }
+
+  .poster{
+    width:95px;
+    height:138px;
+  }
+
+  #animeTitle{
+    font-size:1.12rem;
+  }
+
+  .meta{
+    font-size:.7rem;
+    gap:5px;
+  }
+
+  .episode{
+    height:105px;
+  }
+
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- PANTALLA DE CARGA -->
 
 <div id="loadingScreen">
   <div class="spinner"></div>
   <div class="loading-text">Cargando...</div>
 </div>
 
-<div class="header-fixed">
+<main class="container">
 
-  <img class="banner-top" src="" id="banner">
+  <!-- BANNER -->
 
-  <img class="poster" id="poster">
-
-  <div class="anime-info">
-
-    <h1 id="animeTitle">Cargando...</h1>
-
-    <div class="meta" id="animeMeta"></div>
-
-    <p id="animeSynopsis" class="synopsis">
-    Cargando sinopsis...
-    </p>
-
-    <div id="toggleSynopsis">
-     Ver más
-     </div>
-
+  <div class="hero">
+    <img class="banner-top" src="" id="banner">
   </div>
 
-  <div class="series-actions">
-    <div class="action-btn" id="favoriteBtn">❤️ Favoritos</div>
-    <div class="action-btn" id="watchedBtn">✔ Finalizada</div>
-  </div>
+  <!-- INFORMACIÓN -->
 
-  <div id="episodeTitle">Selecciona un Episoddio</div>
+  <section class="info-wrapper">
 
-</div>
+    <div class="info-card">
 
-<div class="scroll-episodes">
-  <section class="episode-list" id="episodeList"></section>
-</div>
+      <img class="poster" id="poster" src="" alt="Póster">
 
-<!-- Modal -->
+      <div class="info-content">
+
+        <h1 id="animeTitle">Cargando...</h1>
+
+        <div class="meta" id="animeMeta"></div>
+
+      </div>
+
+    </div>
+
+    <!-- ACCIONES -->
+
+    <div class="series-actions">
+
+      <div class="action-btn" id="favoriteBtn">
+        <span class="action-icon">♡</span>
+        <span>Favoritos</span>
+      </div>
+
+      <div class="action-btn" id="watchedBtn">
+        <span class="action-icon">✓</span>
+        <span>Finalizada</span>
+      </div>
+
+    </div>
+
+    <!-- SINOPSIS -->
+
+    <div class="synopsis-card">
+
+      <div class="synopsis-top">
+        <h3><span>▌</span>Sinopsis</h3>
+      </div>
+
+      <p id="animeSynopsis" class="synopsis">
+        Cargando sinopsis...
+      </p>
+
+      <div id="toggleSynopsis">
+        Ver más
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EPISODIOS -->
+
+  <section class="episodes-section">
+
+    <div class="episodes-top">
+
+      <h2><span>▌</span>Episodios</h2>
+
+      <div id="episodeTitle">
+        Selecciona un episodio
+      </div>
+
+    </div>
+
+    <div class="episode-list" id="episodeList"></div>
+
+  </section>
+
+</main>
+
+<!-- MODAL DE CONEXIÓN -->
+
 <div class="modal-overlay" id="connectionModal">
+
   <div class="modal">
+
+    <div class="modal-icon">📡</div>
+
     <h2>Sin conexión</h2>
+
     <p>No se detecta acceso a Internet.</p>
 
     <ul>
@@ -357,13 +670,17 @@ img{
     </ul>
 
     <button disabled>Reconectando...</button>
+
   </div>
+
 </div>
 
-<!-- Toast -->
+<!-- TOAST -->
+
 <div class="toast" id="toast">
   ✅ ¡Conexión restaurada!
 </div>
+
 
 <script>
 
@@ -374,6 +691,7 @@ const TMDB_API = "b6083b855479a79fd9acdb0a2789f126";
 /* Anime */
 const tmdbType = "tv";
 const tmdbId = 30984;
+
 /* Título personalizado */
 const customTitle = "Bleach: Sennen Kessen-hen - Kashin-tan";
 
@@ -389,9 +707,19 @@ const customSynopsis = "";
 /* Temporada de TMDB */
 const seasonNumber = 2;
 
-/* Episodios que quieres mostrar */
+/* ================= RANGO DE EPISODIOS ================= */
+
+/* Episodio inicial del rango */
 const firstEpisode = 41;
+
+/* Episodio final del rango */
 const lastEpisode = 50;
+
+/*
+  true  = aplicar firstEpisode y lastEpisode
+  false = mostrar todos los episodios disponibles
+*/
+const useEpisodeRange = true;
 
 /* ID local */
 const seriesId = "Anime013";
@@ -450,6 +778,7 @@ const videoLinks = [
 'https://voe.sx/e/nwddqzipayfg'
 ];
 
+
 /* ================= ELEMENTOS ================= */
 
 const episodeList = document.getElementById('episodeList');
@@ -465,7 +794,7 @@ const toggleSynopsis = document.getElementById("toggleSynopsis");
 let fullSynopsis = "";
 let synopsisExpanded = false;
 
-  const loadingScreen =
+const loadingScreen =
   document.getElementById("loadingScreen");
 
 function hideLoading(){
@@ -481,11 +810,14 @@ function hideLoading(){
 }
 
 let episodes = [];
-let currentEpisode = localStorage.getItem(seriesId+'_lastEpisode');
+
+let currentEpisode =
+  localStorage.getItem(seriesId+'_lastEpisode');
 
 currentEpisode = currentEpisode !== null
   ? parseInt(currentEpisode)
   : null;
+
 
 /* ================= STORAGE ================= */
 
@@ -495,10 +827,14 @@ const getList = k =>
 const saveList = (k,v) =>
   localStorage.setItem(k, JSON.stringify(v));
 
+
 /* ================= FAVORITOS ================= */
 
 function isFavorite(){
-  return getList('favorites').some(s => s.id === seriesId);
+
+  return getList('favorites')
+    .some(s => s.id === seriesId);
+
 }
 
 function toggleFavorite(){
@@ -514,19 +850,27 @@ function toggleFavorite(){
   }else{
 
     favs.push({
-     id: seriesId,
-     title:         document.getElementById("animeTitle").textContent,
-     banner: document.getElementById("poster").src,
-     page: currentPage
+
+      id:seriesId,
+
+      title:
+        document.getElementById("animeTitle").textContent,
+
+      banner:
+        document.getElementById("poster").src,
+
+      page:currentPage
+
     });
 
     favBtn.classList.add('active');
 
   }
 
-  saveList('favorites', favs);
+  saveList('favorites',favs);
 
 }
+
 
 /* ================= FINALIZADA ================= */
 
@@ -548,9 +892,10 @@ function toggleWatched(){
 
   }
 
-  saveList('watched', list);
+  saveList('watched',list);
 
 }
+
 
 /* ================= CARGAR ANIME ================= */
 
@@ -566,51 +911,63 @@ async function loadAnime(){
 
     const data = await detailsReq.json();
 
+
     /* Banner */
+
     document.getElementById("banner").src =
-  customBackdrop ||
-  `https://image.tmdb.org/t/p/original${data.backdrop_path}`;
+      customBackdrop ||
+      `https://image.tmdb.org/t/p/original${data.backdrop_path}`;
+
 
     /* Poster */
+
     document.getElementById("poster").src =
-  customPoster || `https://image.tmdb.org/t/p/w500${data.poster_path}`;
+      customPoster ||
+      `https://image.tmdb.org/t/p/w500${data.poster_path}`;
+
 
     /* Título personalizado */
-document.getElementById("animeTitle").textContent =
-  customTitle || data.name || data.title;
 
-  /* Sinopsis */
-fullSynopsis =
-  customSynopsis && customSynopsis.trim() !== ""
-    ? customSynopsis
-    : (
-        data.overview && data.overview.trim() !== ""
-          ? data.overview
-          : "No hay sinopsis disponible."
-      );
+    document.getElementById("animeTitle").textContent =
+      customTitle || data.name || data.title;
 
-if(fullSynopsis.length > 150){
 
-    synopsis.textContent =
+    /* Sinopsis */
+
+    fullSynopsis =
+      customSynopsis && customSynopsis.trim() !== ""
+        ? customSynopsis
+        : (
+            data.overview && data.overview.trim() !== ""
+              ? data.overview
+              : "No hay sinopsis disponible."
+          );
+
+    if(fullSynopsis.length > 150){
+
+      synopsis.textContent =
         fullSynopsis.substring(0,150) + "...";
 
-    toggleSynopsis.style.display = "block";
-    toggleSynopsis.textContent = "Ver más";
+      toggleSynopsis.style.display = "block";
+      toggleSynopsis.textContent = "Ver más";
 
-    synopsisExpanded = false;
+      synopsisExpanded = false;
 
-}else{
+    }else{
 
-    synopsis.textContent = fullSynopsis;
+      synopsis.textContent = fullSynopsis;
 
-    toggleSynopsis.style.display = "none";
+      toggleSynopsis.style.display = "none";
 
-}
+    }
+
 
     /* Géneros */
+
     const genres = data.genres
-  .map(g => g.name)
-  .join(", ");
+      .map(g => g.name)
+      .join(", ");
+
 
     /* ================= SERIES ================= */
 
@@ -622,115 +979,165 @@ if(fullSynopsis.length > 150){
 
       const seasonData = await seasonReq.json();
 
+      /*
+        Seleccionar episodios:
+        - Con rango activo: firstEpisode hasta lastEpisode.
+        - Con rango desactivado: todos los episodios de la temporada.
+      */
+
+      const episodiosFiltrados = (seasonData.episodes || [])
+        .filter(ep => {
+
+          if(!useEpisodeRange){
+            return true;
+          }
+
+          return (
+            ep.episode_number >= firstEpisode &&
+            ep.episode_number <= lastEpisode
+          );
+
+        });
+
+      const episodiosDisponibles = [];
+
+      for(const ep of episodiosFiltrados){
+
+        const numero = ep.episode_number;
+
+        /*
+          Se conserva el índice original de videoLinks.
+          Esto permite que los enlaces sigan correspondiendo
+          al número global del episodio.
+        */
+
+        const videoIndex = numero - 1;
+
+        if(
+          !ep.air_date ||
+          new Date(ep.air_date) > new Date()
+        ){
+          continue;
+        }
+
+        if(!videoLinks[videoIndex]){
+
+          console.log(
+            "❌ No existe video para episodio:",
+            numero,
+            "índice:",
+            videoIndex
+          );
+
+          continue;
+        }
+
+        console.log(
+          "🎬 Episodio:",
+          numero,
+          "→ videoLinks[" + videoIndex + "]"
+        );
+
+        /*
+          Numeración del título:
+          - Con rango activo: comienza desde Episodio 1.
+          - Sin rango: utiliza el número original de TMDB.
+        */
+
+        const episodeDisplayNumber = useEpisodeRange
+          ? numero - firstEpisode + 1
+          : numero;
+
+        episodiosDisponibles.push({
+
+          title:`Episodio ${episodeDisplayNumber}`,
+
+          tmdbEpisode:numero,
+
+          url:videoLinks[videoIndex],
+
+          thumbnail:
+            ep.still_path
+              ? `https://image.tmdb.org/t/p/w500${ep.still_path}`
+              : `https://image.tmdb.org/t/p/original${data.backdrop_path}`
+
+        });
+
+      }
+
+      episodes = episodiosDisponibles;
+
       const seasonYear =
-  seasonData.air_date
-    ? seasonData.air_date.split("-")[0]
-    : "";
+        seasonData.air_date
+          ? seasonData.air_date.split("-")[0]
+          : "";
 
-const displayedEpisodes =
-  Math.min(
-    seasonData.episodes.length,
-    lastEpisode
-  ) - firstEpisode + 1;
+      /* Contador real de episodios disponibles */
 
-document.getElementById("animeMeta").innerHTML =
-`
-⭐ ${data.vote_average.toFixed(1)}
-• ${seasonYear}
-• ${genres}
-• ${displayedEpisodes} Episodios
-`;
+      const displayedEpisodes = episodes.length;
 
-/* ================= EPISODIOS TEMPORADA ================= */
+      document.getElementById("animeMeta").innerHTML =
+      `
+        <span class="rating">
+          ⭐ ${data.vote_average.toFixed(1)}
+        </span>
 
-const episodiosDisponibles = [];
+        <span class="meta-dot">•</span>
 
-for(let numero = firstEpisode; numero <= lastEpisode; numero++){
+        <span>${seasonYear}</span>
 
-  const ep = seasonData.episodes.find(
-    e => e.episode_number === numero
-  );
+        <span class="meta-dot">•</span>
 
-  if(!ep){
-    continue;
-  }
+        <span>${genres}</span>
 
+        <span class="meta-dot">•</span>
 
-  const videoIndex = numero - 1;
-
-  if(
-    !ep.air_date ||
-    new Date(ep.air_date) > new Date()
-  ){
-    continue;
-  }
-
-  if(!videoLinks[videoIndex]){
-    console.log(
-      "❌ No existe video para episodio:",
-      numero,
-      "índice:",
-      videoIndex
-    );
-
-    continue;
-  }
-
-  console.log(
-    "🎬 Episodio:",
-    numero,
-    "→ videoLinks[" + videoIndex + "]"
-  );
-
-  episodiosDisponibles.push({
-
-    title: `Episodio ${numero - firstEpisode + 1}`,
-
-    tmdbEpisode: numero,
-
-    url: videoLinks[videoIndex],
-
-    thumbnail:
-      ep.still_path
-        ? `https://image.tmdb.org/t/p/w500${ep.still_path}`
-        : `https://image.tmdb.org/t/p/original${data.backdrop_path}`
-
-  });
-
-}
-
-episodes = episodiosDisponibles;
+        <span>${displayedEpisodes} Episodios</span>
+      `;
 
     }
+
 
     /* ================= PELÍCULAS ================= */
 
     else{
 
-  const year =
-    (data.release_date || "")
-      .split("-")[0];
+      const year =
+        (data.release_date || "")
+          .split("-")[0];
 
-  document.getElementById("animeMeta").innerHTML =
-  `
-  ⭐ ${data.vote_average.toFixed(1)}
-  • ${year}
-  • ${genres}
-  • ${data.runtime} Min
-  `;
+      document.getElementById("animeMeta").innerHTML =
+      `
+        <span class="rating">
+          ⭐ ${data.vote_average.toFixed(1)}
+        </span>
 
-  episodes = [{
+        <span class="meta-dot">•</span>
 
-    title: "VER PELICULA",
+        <span>${year}</span>
 
-    url: videoLinks[0] || '',
+        <span class="meta-dot">•</span>
 
-    thumbnail:
-      `https://image.tmdb.org/t/p/original${data.backdrop_path}`
+        <span>${genres}</span>
 
-}];
+        <span class="meta-dot">•</span>
 
-}
+        <span>${data.runtime} Min</span>
+      `;
+
+      episodes = [{
+
+        title:"VER PELICULA",
+
+        url:videoLinks[0] || '',
+
+        thumbnail:
+          `https://image.tmdb.org/t/p/original${data.backdrop_path}`
+
+      }];
+
+    }
+
 
     renderEpisodes();
 
@@ -742,11 +1149,15 @@ episodes = episodiosDisponibles;
 
     hideLoading();
 
-    showToast("❌ Error cargando TMDb", "#ff4444");
+    showToast(
+      "❌ Error cargando TMDb",
+      "#ff4444"
+    );
 
   }
 
 }
+
 
 /* ================= RENDER ================= */
 
@@ -760,11 +1171,16 @@ function renderEpisodes(){
 
     div.className='episode';
 
-    div.style.backgroundImage=`url(${ep.thumbnail})`;
+    div.style.backgroundImage =
+      `url("${ep.thumbnail}")`;
 
-    div.innerHTML=`<span>${ep.title}</span>`;
+    const span = document.createElement('span');
 
-    div.onclick=()=>loadEpisode(i);
+    span.textContent = ep.title;
+
+    div.appendChild(span);
+
+    div.onclick = ()=>loadEpisode(i);
 
     episodeList.appendChild(div);
 
@@ -772,9 +1188,13 @@ function renderEpisodes(){
 
   updateUI();
 
+
   /* Scroll automático al último episodio visto */
 
-  if(currentEpisode !== null && episodes[currentEpisode]){
+  if(
+    currentEpisode !== null &&
+    episodes[currentEpisode]
+  ){
 
     episodeTitle.textContent =
       episodes[currentEpisode].title;
@@ -793,6 +1213,7 @@ function renderEpisodes(){
 
 }
 
+
 /* ================= REPRODUCIR ================= */
 
 function loadEpisode(i){
@@ -800,11 +1221,14 @@ function loadEpisode(i){
   const episodio = episodes[i];
 
   if(!episodio){
+
     showToast(
       "❌ Episodio no disponible",
       "#ff4444"
     );
+
     return;
+
   }
 
   currentEpisode = i;
@@ -833,6 +1257,7 @@ function loadEpisode(i){
     );
 
     return;
+
   }
 
   localStorage.setItem(
@@ -841,7 +1266,9 @@ function loadEpisode(i){
   );
 
   updateUI();
+
 }
+
 
 /* ================= UI ================= */
 
@@ -864,45 +1291,55 @@ function updateUI(){
 
 }
 
+
 /* ================= INIT ================= */
 
-if(isFavorite())
+if(isFavorite()){
   favBtn.classList.add('active');
+}
 
-if(getList('watched').includes(seriesId))
+if(getList('watched').includes(seriesId)){
   watchedBtn.classList.add('active');
+}
 
 favBtn.onclick = toggleFavorite;
 
 watchedBtn.onclick = toggleWatched;
 
-/* Ver más / Ver menos de la sinopsis */
+
+/* ================= SINOPSIS ================= */
 
 toggleSynopsis.onclick = ()=>{
 
-    synopsisExpanded = !synopsisExpanded;
+  synopsisExpanded = !synopsisExpanded;
 
-    if(synopsisExpanded){
+  if(synopsisExpanded){
 
-        synopsis.textContent = fullSynopsis;
-        toggleSynopsis.textContent = "Ver menos";
+    synopsis.textContent = fullSynopsis;
 
-    }else{
+    toggleSynopsis.textContent = "Ver menos";
 
-        synopsis.textContent =
-            fullSynopsis.substring(0,150) + "...";
+  }else{
 
-        toggleSynopsis.textContent = "Ver más";
+    synopsis.textContent =
+      fullSynopsis.substring(0,150) + "...";
 
-    }
+    toggleSynopsis.textContent = "Ver más";
+
+  }
 
 };
 
+
+/* ================= INICIAR ================= */
+
 loadAnime();
+
 
 /* ================= CONEXIÓN ================= */
 
-const modal = document.getElementById("connectionModal");
+const modal =
+  document.getElementById("connectionModal");
 
 let wasOffline = false;
 
@@ -945,11 +1382,13 @@ window.addEventListener(
   updateConnectionStatus
 );
 
+
 /* ================= TOAST ================= */
 
-function showToast(message, color="#28a745"){
+function showToast(message,color="#28a745"){
 
-  const toast = document.getElementById("toast");
+  const toast =
+    document.getElementById("toast");
 
   toast.style.background = color;
 
@@ -964,6 +1403,7 @@ function showToast(message, color="#28a745"){
   },3500);
 
 }
+
 
 /* ================= BLOQUEOS ================= */
 
